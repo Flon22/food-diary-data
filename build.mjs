@@ -13,7 +13,7 @@ import { createInterface } from 'node:readline';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { brandNames, isEnglish, tidyName } from './names.mjs';
+import { brandNames, isEnglish, splitBrands, tidyName } from './names.mjs';
 
 /** Goes up only if older copies of the app couldn't read the files any more. */
 export const FORMAT = 1;
@@ -80,15 +80,14 @@ export const countryName = id => id.split('-').map((w, i) => (i && LITTLE.has(w)
 export function tidyFile(db, region) {
   const brands = brandNames(db.prepare('SELECT brand, count(*) c FROM products WHERE brand IS NOT NULL GROUP BY brand').all().map(r => [r.brand, r.c]), region), english = isEnglish(region);
   const set = db.prepare('UPDATE products SET name = ?, brand = ?, size = ? WHERE code = ?');
-  for (const p of db.prepare('SELECT code, name, brand, size FROM products').all()) {
-    const t = tidyName(p.name, p.size, english), brand = p.brand && (brands.get(p.brand) ?? p.brand);
-    if (t.name !== p.name || t.size !== p.size || brand !== p.brand) set.run(t.name, brand, t.size, p.code);
-  }
+  const products = db.prepare('SELECT code, name, brand, size FROM products').all().map(p => ({ code: p.code, was: p, ...tidyName(p.name, p.size, english), brand: p.brand && (brands.get(p.brand) ?? p.brand) }));
+  splitBrands(products);
+  for (const p of products) if (p.name !== p.was.name || p.size !== p.was.size || p.brand !== p.was.brand) set.run(p.name.slice(0, 120), p.brand, p.size, p.code);
 }
 
 async function main() {
   const { values: opt } = parseArgs({ options: { out: { type: 'string', default: 'dist' }, date: { type: 'string' }, base: { type: 'string', default: '.' }, least: { type: 'string', default: '300' } } });
-  const here = fileURLToPath(new URL('.', import.meta.url)), date = new Date(opt.date ?? Date.now()).toISOString();
+  const here = fileURLToPath(new URL('.', import.meta.url)), exported = new Date(opt.date ?? Date.now()).toISOString(), date = new Date().toISOString(); // the app downloads a list again when `updated` changes
   rmSync(opt.out, { recursive: true, force: true }); mkdirSync(opt.out + '/part', { recursive: true });
   const files = new Map(), why = {};
   let read = 0, kept = 0, at = null;
@@ -129,7 +128,7 @@ async function main() {
       db.exec('BEGIN'); tidyFile(db, id); db.exec('COMMIT');
       db.exec(`CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT)`);
       const meta = db.prepare('INSERT INTO meta VALUES(?,?)');
-      for (const [k, v] of Object.entries({ format: FORMAT, region: id, updated: date, products, licence: 'Open Food Facts contributors, Open Database License 1.0' })) meta.run(k, String(v));
+      for (const [k, v] of Object.entries({ format: FORMAT, region: id, updated: date, exported, products, licence: 'Open Food Facts contributors, Open Database License 1.0' })) meta.run(k, String(v));
       db.exec('VACUUM');
     }
     db.close();
@@ -140,7 +139,7 @@ async function main() {
   rmSync(opt.out + '/part', { recursive: true });
   copyFileSync(here + 'foods/foods.json', opt.out + '/foods.json');
   const foods = JSON.parse(readFileSync(here + 'foods/foods.json', 'utf8'));
-  const index = { format: FORMAT, generated: new Date().toISOString(), foods: { version: foods.version, count: foods.foods.length, url: `${opt.base}/foods.json`, ...about(opt.out + '/foods.json') }, regions };
+  const index = { format: FORMAT, generated: date, exported, foods: { version: foods.version, count: foods.foods.length, url: `${opt.base}/foods.json`, ...about(opt.out + '/foods.json') }, regions };
   writeFileSync(opt.out + '/index.json', JSON.stringify(index, null, 1) + '\n');
   console.log(`${regions.length} countries`);
 }
