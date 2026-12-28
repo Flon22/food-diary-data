@@ -1,0 +1,49 @@
+name: Update food data
+on:
+  schedule:
+    - cron: '23 4 * * 1' # Mondays, 04:23 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build.mjs, foods/foods.json, .github/workflows/update.yml]
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EXPORT: https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --test
+      - name: Download the full list
+        run: curl -fsSL --retry 5 --retry-all-errors -A 'FoodDiaryData/1 (+https://github.com/${{ github.repository }})' -D headers.txt -o full.csv.gz "$EXPORT"
+      - name: Split it by country
+        run: |
+          set -o pipefail
+          tag="data-$(date -u +%Y%m%d-%H%M%S)"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          when="$(grep -i '^last-modified:' headers.txt | tail -1 | cut -d' ' -f2- | tr -d '\r')"
+          gunzip -c full.csv.gz | node build.mjs --out dist --date "$(date -u -d "${when:-now}" +%Y-%m-%dT%H:%M:%SZ)" --base "https://github.com/${{ github.repository }}/releases/download/$tag"
+          rm full.csv.gz
+      - name: Publish
+        run: |
+          # Everything is uploaded before the release goes live, so the app never sees half of one.
+          gh release create "$TAG" --draft --title "Food data, $(date -u '+%-d %B %Y')" --notes "Contains data from [Open Food Facts](https://openfoodfacts.org), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/)."
+          gh release upload "$TAG" dist/*
+          gh release edit "$TAG" --draft=false --latest
+      - name: Keep the last 8
+        run: gh release list --limit 100 --json tagName,isDraft --jq '[.[] | select(.isDraft | not) | .tagName | select(startswith("data-"))] | sort | reverse | .[8:][]' | xargs -r -n1 gh release delete --yes --cleanup-tag
+      - name: Record it
+        # GitHub pauses weekly jobs in repositories with no changes for 60 days, so this also keeps the job running.
+        run: |
+          cp dist/index.json index.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.json
+          git commit -m "Food data $TAG" && git pull --rebase && git push || echo 'Nothing to record'
