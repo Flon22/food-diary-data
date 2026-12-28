@@ -1,10 +1,10 @@
 {
  "format": 1,
- "generated": "2026-12-28T20:32:36.788Z",
+ "generated": "2026-12-28T20:42:39.211Z",
  "foods": {
   "version": 1,
   "count": 2871,
-  "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/foods.json",
+  "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/foods.json",
   "bytes": 536546,
   "md5": "4651b478646507108697d2c5d7abf441"
  },
@@ -14,999 +14,999 @@
    "name": "Albania",
    "products": 682,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/albania.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/albania.db",
    "bytes": 73728,
-   "md5": "97d1355d22023b578320f2de24644a8a"
+   "md5": "bbfb8afce7dc19bb4c1bf7cb97a3fadb"
   },
   {
    "id": "algeria",
    "name": "Algeria",
    "products": 2905,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/algeria.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/algeria.db",
    "bytes": 229376,
-   "md5": "ce5697d478fd1fa33fa8ebf1920c8da0"
+   "md5": "f9bb6d9eeffa159a4c5388431a9354d0"
   },
   {
    "id": "andorra",
    "name": "Andorra",
    "products": 665,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/andorra.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/andorra.db",
    "bytes": 69632,
-   "md5": "db210829c14bb9bce510c16924f9c069"
+   "md5": "b895d198180117850da48037de530edf"
   },
   {
    "id": "argentina",
    "name": "Argentina",
    "products": 6967,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/argentina.db",
-   "bytes": 593920,
-   "md5": "856776f251a9251cd6af0cfb23527128"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/argentina.db",
+   "bytes": 598016,
+   "md5": "6c099df6df8e9eb92b6faa0927fa830e"
   },
   {
    "id": "armenia",
    "name": "Armenia",
    "products": 453,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/armenia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/armenia.db",
    "bytes": 53248,
-   "md5": "48d64163aff31a8f6059516857c28bc3"
+   "md5": "3fc2657f62d197c6b49bdada10b5e7ff"
   },
   {
    "id": "australia",
    "name": "Australia",
    "products": 68756,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/australia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/australia.db",
    "bytes": 5902336,
-   "md5": "1a3452b4b5be74c3a6a8482340533f83"
+   "md5": "7f67b0a5a9bedaa9d8e0a440d36c7c12"
   },
   {
    "id": "austria",
    "name": "Austria",
    "products": 19953,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/austria.db",
-   "bytes": 1818624,
-   "md5": "d36fcbb04d1cd60bc342375862418466"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/austria.db",
+   "bytes": 1822720,
+   "md5": "db4e2b5d00e7bf04fa308511bc4b7ab1"
   },
   {
    "id": "bahrain",
    "name": "Bahrain",
    "products": 584,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/bahrain.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/bahrain.db",
    "bytes": 61440,
-   "md5": "f1539a3c796d66c310853fae4c2f8bfa"
+   "md5": "67cf9a76811cdd86273a534a6c1911f9"
   },
   {
    "id": "belarus",
    "name": "Belarus",
    "products": 1017,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/belarus.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/belarus.db",
    "bytes": 122880,
-   "md5": "813a8ef8abf66c6bef3dea1827f60ed4"
+   "md5": "6a524c40239d01b5b6b1ef2f1027b29f"
   },
   {
    "id": "belgium",
    "name": "Belgium",
    "products": 80430,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/belgium.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/belgium.db",
    "bytes": 6762496,
-   "md5": "64daa45a7f74f88466dc9b3dbd1d0f3f"
+   "md5": "3630b37bce11a7cef467aa743fee127f"
   },
   {
    "id": "bolivia",
    "name": "Bolivia",
    "products": 3264,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/bolivia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/bolivia.db",
    "bytes": 360448,
-   "md5": "a3fd1c87fb8fe0f2c35457e1aba951f1"
+   "md5": "b364ac07488c511995437e3f7c9753b7"
   },
   {
    "id": "bosnia-and-herzegovina",
    "name": "Bosnia and Herzegovina",
    "products": 1250,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/bosnia-and-herzegovina.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/bosnia-and-herzegovina.db",
    "bytes": 114688,
-   "md5": "151f9c5468d5e5db95a3d36be6a8fee4"
+   "md5": "7f398f8c8433aa035213c5ee661ce034"
   },
   {
    "id": "brazil",
    "name": "Brazil",
    "products": 29168,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/brazil.db",
-   "bytes": 2473984,
-   "md5": "7b4ed43e688845274fb41bccde4329c1"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/brazil.db",
+   "bytes": 2461696,
+   "md5": "26aa8c58443ab15dd51b485ae707cbf3"
   },
   {
    "id": "bulgaria",
    "name": "Bulgaria",
    "products": 12283,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/bulgaria.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/bulgaria.db",
    "bytes": 1236992,
-   "md5": "d9347899445fbc44d02cee0e2dbbd6c0"
+   "md5": "e834c096891d6146111dac5db4f4b7b1"
   },
   {
    "id": "cambodia",
    "name": "Cambodia",
    "products": 416,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/cambodia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/cambodia.db",
    "bytes": 57344,
-   "md5": "cf8aa80a5c13a9ed65581e197cad0ffc"
+   "md5": "36524099704176c91891094058b7f01f"
   },
   {
    "id": "canada",
    "name": "Canada",
    "products": 110641,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/canada.db",
-   "bytes": 9850880,
-   "md5": "432c7d1fbc55f1f4f4cdbce58741a127"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/canada.db",
+   "bytes": 9842688,
+   "md5": "8f9fbe5bc11228294e8e0401e73ca5bc"
   },
   {
    "id": "chile",
    "name": "Chile",
    "products": 5561,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/chile.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/chile.db",
    "bytes": 499712,
-   "md5": "1bdb4b91ea964ce0a2f290371a29f44e"
+   "md5": "f5418db482c8822fe8fe86ddcba349c5"
   },
   {
    "id": "china",
    "name": "China",
    "products": 1036,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/china.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/china.db",
    "bytes": 102400,
-   "md5": "7c37968504531b88ab036a1227dff7bb"
+   "md5": "edebf20b0fd567fdb634e1fa11d95af3"
   },
   {
    "id": "colombia",
    "name": "Colombia",
    "products": 5535,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/colombia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/colombia.db",
    "bytes": 524288,
-   "md5": "9c65726aa50c61986b8220c64cd4f999"
+   "md5": "d014adddef6f81f3246fb49486250dfd"
   },
   {
    "id": "costa-rica",
    "name": "Costa Rica",
    "products": 2084,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/costa-rica.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/costa-rica.db",
    "bytes": 188416,
-   "md5": "ca0111ace707e795fb1835673fef5f0c"
+   "md5": "21e2593b335f85554f096d5da5942934"
   },
   {
    "id": "cote-d-ivoire",
    "name": "Cote D Ivoire",
    "products": 484,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/cote-d-ivoire.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/cote-d-ivoire.db",
    "bytes": 57344,
-   "md5": "6cb9ed9f2695e40ff53d70acb256efb4"
+   "md5": "067e30c344be0618366a2b4abfd86f58"
   },
   {
    "id": "croatia",
    "name": "Croatia",
    "products": 6133,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/croatia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/croatia.db",
    "bytes": 532480,
-   "md5": "f82b3d4d450f8d8da6a6d1774f1a529f"
+   "md5": "429af67aeecb4120134f6c7958b815d7"
   },
   {
    "id": "cuba",
    "name": "Cuba",
    "products": 1325,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/cuba.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/cuba.db",
    "bytes": 126976,
-   "md5": "6a30f532a8842f46686b30f9d672c3d0"
+   "md5": "32581063053a460b9da6f675e3cfb140"
   },
   {
    "id": "cyprus",
    "name": "Cyprus",
    "products": 2387,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/cyprus.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/cyprus.db",
    "bytes": 233472,
-   "md5": "13b94f8e195c2d6a854a5ee7b97b9df4"
+   "md5": "7c8e7ab2e12c53e31247186a4d0bbe7b"
   },
   {
    "id": "czech-republic",
    "name": "Czech Republic",
    "products": 16152,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/czech-republic.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/czech-republic.db",
    "bytes": 1380352,
-   "md5": "48086feedd2bd88fb4fd11a223187344"
+   "md5": "69b04e3831a31e0e65b72484a89b0f0a"
   },
   {
    "id": "denmark",
    "name": "Denmark",
    "products": 19724,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/denmark.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/denmark.db",
    "bytes": 1548288,
-   "md5": "395bbec388652e5db9ac0a7b7efaa55a"
+   "md5": "f6c2a86d541a66d8de51a070b4444ba4"
   },
   {
    "id": "dominican-republic",
    "name": "Dominican Republic",
    "products": 1109,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/dominican-republic.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/dominican-republic.db",
    "bytes": 102400,
-   "md5": "29be5f9e5f90b321ce17efee6c8d619a"
+   "md5": "2650e155809c057a1ea839c8c642332c"
   },
   {
    "id": "ecuador",
    "name": "Ecuador",
    "products": 1480,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/ecuador.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/ecuador.db",
    "bytes": 126976,
-   "md5": "6337d7475bd1e425637c45d2946dc32f"
+   "md5": "c08ebd93bd32ee1f51197aca1553fad9"
   },
   {
    "id": "egypt",
    "name": "Egypt",
    "products": 2254,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/egypt.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/egypt.db",
    "bytes": 192512,
-   "md5": "3d5e2a8e83d8f1e121beca2c3ce95805"
+   "md5": "245e578973f5d7f4b7904fa08c272bc5"
   },
   {
    "id": "el-salvador",
    "name": "El Salvador",
    "products": 812,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/el-salvador.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/el-salvador.db",
    "bytes": 81920,
-   "md5": "c49e3e49dea78f04c021b2b3d31e8fdd"
+   "md5": "028e0d2945eeeb2e60200d5e169b1852"
   },
   {
    "id": "estonia",
    "name": "Estonia",
    "products": 6235,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/estonia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/estonia.db",
    "bytes": 503808,
-   "md5": "3c181c056194beac4443cafaa7cc1973"
+   "md5": "d9ea5480b59b167714060d5d402b547f"
   },
   {
    "id": "faroe-islands",
    "name": "Faroe Islands",
    "products": 454,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/faroe-islands.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/faroe-islands.db",
    "bytes": 53248,
-   "md5": "3ddc2d8aa77f92d52bb958b8966c2e01"
+   "md5": "ee5c4858712e1f25081dd5b91c93ca3b"
   },
   {
    "id": "finland",
    "name": "Finland",
    "products": 20334,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/finland.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/finland.db",
    "bytes": 1667072,
-   "md5": "9f79289d847f45db95380e50c58da7ea"
+   "md5": "6ed711825d97db44318fbc5c03220a0d"
   },
   {
    "id": "france",
    "name": "France",
    "products": 889429,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/france.db",
-   "bytes": 77631488,
-   "md5": "8bd7245ce57982001638a33eb4b218c1"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/france.db",
+   "bytes": 77533184,
+   "md5": "5bf9bcc23b4bcd38433adef2a877c4e0"
   },
   {
    "id": "french-polynesia",
    "name": "French Polynesia",
    "products": 1257,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/french-polynesia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/french-polynesia.db",
    "bytes": 122880,
-   "md5": "b924618b57ef06a1ab94690e02ba869a"
+   "md5": "fcb383fdda65953a2663a5502f4625df"
   },
   {
    "id": "georgia",
    "name": "Georgia",
    "products": 1114,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/georgia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/georgia.db",
    "bytes": 102400,
-   "md5": "b0fdd979dc15f0912bb2c5d02804dcf6"
+   "md5": "bdf048bf02ddc7b315599f7c3bb40715"
   },
   {
    "id": "germany",
    "name": "Germany",
    "products": 244105,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/germany.db",
-   "bytes": 22331392,
-   "md5": "4fbda933482dcabcad635e327cb51b97"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/germany.db",
+   "bytes": 22405120,
+   "md5": "5cd5708726abfd82bc81dde384e421c5"
   },
   {
    "id": "greece",
    "name": "Greece",
    "products": 9404,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/greece.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/greece.db",
    "bytes": 856064,
-   "md5": "b382781133a517057038debd1e4f187a"
+   "md5": "7a3db99fa096a485ec0fed3488e1ac72"
   },
   {
    "id": "guadeloupe",
    "name": "Guadeloupe",
    "products": 1208,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/guadeloupe.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/guadeloupe.db",
    "bytes": 122880,
-   "md5": "ceb1104de4bc71c0b97595bbfe619bfb"
+   "md5": "c06c736b98849619e28652f9e35c7583"
   },
   {
    "id": "guatemala",
    "name": "Guatemala",
    "products": 701,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/guatemala.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/guatemala.db",
    "bytes": 73728,
-   "md5": "fa8ed161c764e9292f883f84b517f550"
+   "md5": "6d9cdb4eb66b3e6040df881675c124c5"
   },
   {
    "id": "honduras",
    "name": "Honduras",
    "products": 520,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/honduras.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/honduras.db",
    "bytes": 57344,
-   "md5": "0f2672ce7362ec392a62e61b23eac117"
+   "md5": "ce35016cfbcaf85baa19633f79bbbdd3"
   },
   {
    "id": "hong-kong",
    "name": "Hong Kong",
    "products": 4257,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/hong-kong.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/hong-kong.db",
    "bytes": 372736,
-   "md5": "79fc39cd776b46a8a34ab89bf5fb7f54"
+   "md5": "bb4af1a57d5cb747be4993ae8fc43b8b"
   },
   {
    "id": "hungary",
    "name": "Hungary",
    "products": 9566,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/hungary.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/hungary.db",
    "bytes": 798720,
-   "md5": "ef030a2dcc91be3474a5992c23cc61ce"
+   "md5": "73c9b8ca6077b57798f7649dea11576b"
   },
   {
    "id": "iceland",
    "name": "Iceland",
    "products": 2989,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/iceland.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/iceland.db",
    "bytes": 245760,
-   "md5": "df585679de8a5b815f267ec2e82c9999"
+   "md5": "cf7819c0844651c7ff948fd5fa68caff"
   },
   {
    "id": "india",
    "name": "India",
    "products": 10764,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/india.db",
-   "bytes": 1011712,
-   "md5": "4de79cb4e95dc8099a054a6514a10355"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/india.db",
+   "bytes": 1015808,
+   "md5": "003264a67af914424c03547ccf87080d"
   },
   {
    "id": "indonesia",
    "name": "Indonesia",
    "products": 1843,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/indonesia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/indonesia.db",
    "bytes": 163840,
-   "md5": "d71c639767dfe6473578bbcd5dda38b0"
+   "md5": "9e34ea507a731c61aedd2849b872de19"
   },
   {
    "id": "iraq",
    "name": "Iraq",
    "products": 890,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/iraq.db",
-   "bytes": 81920,
-   "md5": "0a492aa728bfc63c0d537c968294ed10"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/iraq.db",
+   "bytes": 86016,
+   "md5": "4c63c8aba412e5ca2f671a6725cf5b99"
   },
   {
    "id": "ireland",
    "name": "Ireland",
    "products": 64187,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/ireland.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/ireland.db",
    "bytes": 4800512,
-   "md5": "d4fc194da3657ae4a8f5e6201a3ed0e3"
+   "md5": "005779ca765ccbe9250a5943ded3df68"
   },
   {
    "id": "israel",
    "name": "Israel",
    "products": 7686,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/israel.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/israel.db",
    "bytes": 651264,
-   "md5": "5cc41981ea4011968b84a16ac6637d4d"
+   "md5": "a7d9e855f6221d0fef53133d5f212c49"
   },
   {
    "id": "italy",
    "name": "Italy",
    "products": 215205,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/italy.db",
-   "bytes": 16539648,
-   "md5": "6789f12450897d44eed63b2fbd419a9a"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/italy.db",
+   "bytes": 16543744,
+   "md5": "5797521453ca4f2c88ed43eb8d96afac"
   },
   {
    "id": "jamaica",
    "name": "Jamaica",
    "products": 409,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/jamaica.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/jamaica.db",
    "bytes": 53248,
-   "md5": "f46d3e07c4b74a1845e86c9329b02e51"
+   "md5": "a104456c9df20a0d8e8198590aa8ef1b"
   },
   {
    "id": "japan",
    "name": "Japan",
    "products": 45131,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/japan.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/japan.db",
    "bytes": 3874816,
-   "md5": "0edc3ad78caa64a860e8db178d14759d"
+   "md5": "46fb592cb2b84e3d6604e4588813e2b7"
   },
   {
    "id": "jordan",
    "name": "Jordan",
    "products": 650,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/jordan.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/jordan.db",
    "bytes": 69632,
-   "md5": "6f458222b1205a2047a8164a1be6d18e"
+   "md5": "46bf8d53e5da6a033283716ce408e5dc"
   },
   {
    "id": "kazakhstan",
    "name": "Kazakhstan",
    "products": 523,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/kazakhstan.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/kazakhstan.db",
    "bytes": 65536,
-   "md5": "43084fe51031f43c2f0969a41f2f573b"
+   "md5": "8d7478285987ce9f0ffc93fee757174c"
   },
   {
    "id": "kenya",
    "name": "Kenya",
    "products": 467,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/kenya.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/kenya.db",
    "bytes": 61440,
-   "md5": "5b444a99dc79b794c1e6083f443e6c23"
+   "md5": "391e6d1a740f45a9e2733f0d06345dc1"
   },
   {
    "id": "kuwait",
    "name": "Kuwait",
    "products": 2027,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/kuwait.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/kuwait.db",
    "bytes": 176128,
-   "md5": "83b84fde5f51bb8000657a4c52f974d6"
+   "md5": "4cc12834e9a0ef7380932a3131e235ee"
   },
   {
    "id": "latvia",
    "name": "Latvia",
    "products": 4208,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/latvia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/latvia.db",
    "bytes": 364544,
-   "md5": "4a3f0acfdb4a2150efddd1c4b64f5f93"
+   "md5": "0d1114ebbe2f7efe1ba03e0c48538bca"
   },
   {
    "id": "lebanon",
    "name": "Lebanon",
    "products": 1768,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/lebanon.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/lebanon.db",
    "bytes": 147456,
-   "md5": "780801d4d8a54ce74f395ec386e8c87a"
+   "md5": "4e8a3c0e22707c16e695ea28dffaa8ef"
   },
   {
    "id": "libya",
    "name": "Libya",
    "products": 305,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/libya.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/libya.db",
    "bytes": 40960,
-   "md5": "ecfc9c32e2198d3d408d41c2e6bcd830"
+   "md5": "0d1635749372ad026f054138b78eba99"
   },
   {
    "id": "lithuania",
    "name": "Lithuania",
    "products": 7601,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/lithuania.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/lithuania.db",
    "bytes": 643072,
-   "md5": "50e5c51ddf9a557c8a76a8e4c8ce6caa"
+   "md5": "3f1ba7c94743f7de0e6bbf2be14ee915"
   },
   {
    "id": "luxembourg",
    "name": "Luxembourg",
    "products": 9815,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/luxembourg.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/luxembourg.db",
    "bytes": 786432,
-   "md5": "2ee3844d88bd0392f1ec933300c0ba9e"
+   "md5": "0bb4bb5913fa9658f2f78a8a0d3605dc"
   },
   {
    "id": "malaysia",
    "name": "Malaysia",
    "products": 2796,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/malaysia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/malaysia.db",
    "bytes": 245760,
-   "md5": "80cec531e5769336d57843d3291f4cd5"
+   "md5": "b731f6872baf9b4b6956af5940a62b88"
   },
   {
    "id": "malta",
    "name": "Malta",
    "products": 1355,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/malta.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/malta.db",
    "bytes": 122880,
-   "md5": "78a3771f3bf0317730100e8adc7f6b81"
+   "md5": "23a89bf72c8f2861c2c9b79780ac9dd6"
   },
   {
    "id": "martinique",
    "name": "Martinique",
    "products": 821,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/martinique.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/martinique.db",
    "bytes": 94208,
-   "md5": "d231715b9a9e7ba4ac0b6e017a104659"
+   "md5": "6148272ca14f981711dc3a6a492661b3"
   },
   {
    "id": "mauritius",
    "name": "Mauritius",
    "products": 753,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/mauritius.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/mauritius.db",
    "bytes": 73728,
-   "md5": "802c0801176daec32d65bf0d74737cd6"
+   "md5": "fd39e26848f521afbfe7073262c61cfc"
   },
   {
    "id": "mexico",
    "name": "Mexico",
    "products": 12670,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/mexico.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/mexico.db",
    "bytes": 1126400,
-   "md5": "4b4ba0d7d7069d7fa6e8742dbebb6433"
+   "md5": "ef9950f8343314d3022aa963bcaaa04b"
   },
   {
    "id": "moldova",
    "name": "Moldova",
    "products": 795,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/moldova.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/moldova.db",
    "bytes": 81920,
-   "md5": "90cbcd8fb52e6424811ff7d5d12e8fa5"
+   "md5": "fd7a156aa4b6b95e17e8e0ce0dec9098"
   },
   {
    "id": "montenegro",
    "name": "Montenegro",
    "products": 540,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/montenegro.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/montenegro.db",
    "bytes": 61440,
-   "md5": "be30911b1b541ac31e4c440ba7ec3969"
+   "md5": "d6cd3fa37087e9151e4eab232c468957"
   },
   {
    "id": "morocco",
    "name": "Morocco",
    "products": 9708,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/morocco.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/morocco.db",
    "bytes": 856064,
-   "md5": "6bd46af5a18f017960002eca349dceea"
+   "md5": "77210558a9e6e55d751c0f1df75f6a5e"
   },
   {
    "id": "netherlands",
    "name": "Netherlands",
    "products": 65162,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/netherlands.db",
-   "bytes": 5853184,
-   "md5": "6ffddfdf27738e7b05085c37521f7cb8"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/netherlands.db",
+   "bytes": 5828608,
+   "md5": "fac2e369ceafc306168aa8be543aeb5d"
   },
   {
    "id": "new-caledonia",
    "name": "New Caledonia",
    "products": 1439,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/new-caledonia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/new-caledonia.db",
    "bytes": 126976,
-   "md5": "2729fb2bb24cbf0466b6dda9e51b2620"
+   "md5": "c90ee7e84e98f424d7ab986ec76a9518"
   },
   {
    "id": "new-zealand",
    "name": "New Zealand",
    "products": 13599,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/new-zealand.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/new-zealand.db",
    "bytes": 1224704,
-   "md5": "5830b04dbf96a4f110998804f444f9d2"
+   "md5": "75cae97a3f2273bd1d9e8261633d6bdc"
   },
   {
    "id": "north-macedonia",
    "name": "North Macedonia",
    "products": 1121,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/north-macedonia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/north-macedonia.db",
    "bytes": 98304,
-   "md5": "aa54366a7852c0a0d4c8803a8346dbdf"
+   "md5": "f5feefd8152ab91cbcb4ee3fbf98fa1a"
   },
   {
    "id": "norway",
    "name": "Norway",
    "products": 22181,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/norway.db",
-   "bytes": 1863680,
-   "md5": "3ef504a212930bf51f8427d761d905b9"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/norway.db",
+   "bytes": 1859584,
+   "md5": "0cabad7b5ddfa9a94e9cefa008545b0f"
   },
   {
    "id": "oman",
    "name": "Oman",
    "products": 362,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/oman.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/oman.db",
    "bytes": 49152,
-   "md5": "1ea3f87f48d5d156acdd7f8d38d5a559"
+   "md5": "a35ff4680eee9fad3df51e5642e932b1"
   },
   {
    "id": "pakistan",
    "name": "Pakistan",
    "products": 614,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/pakistan.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/pakistan.db",
    "bytes": 65536,
-   "md5": "25fc65628b38942ed277a3ac9e3e2dcb"
+   "md5": "b7a393b690dda6e990046ae60576e360"
   },
   {
    "id": "panama",
    "name": "Panama",
    "products": 1277,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/panama.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/panama.db",
    "bytes": 126976,
-   "md5": "99cace53cf5dc99e57f2580d264b2ff6"
+   "md5": "17c0cf160d4e2113d9d39f90c6e381e6"
   },
   {
    "id": "paraguay",
    "name": "Paraguay",
    "products": 1101,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/paraguay.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/paraguay.db",
    "bytes": 114688,
-   "md5": "7b6b8c4a1e0523ee7b95bfe3ca7a9260"
+   "md5": "9892e5334e9ba039b4c6dbb86d1d79e1"
   },
   {
    "id": "peru",
    "name": "Peru",
    "products": 1808,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/peru.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/peru.db",
    "bytes": 172032,
-   "md5": "2572e31f4ee36cba7b1dd2efef12f166"
+   "md5": "f735a801a38f0cb498baf56f16280d33"
   },
   {
    "id": "philippines",
    "name": "Philippines",
    "products": 4468,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/philippines.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/philippines.db",
    "bytes": 405504,
-   "md5": "2f77880585e36c8ea511289e7956123c"
+   "md5": "71ea652c2eec26b1abbefd74a9c3f1f8"
   },
   {
    "id": "poland",
    "name": "Poland",
    "products": 25599,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/poland.db",
-   "bytes": 2396160,
-   "md5": "3ece1539657698ae6e77672427812a91"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/poland.db",
+   "bytes": 2400256,
+   "md5": "b8c4b11ab26fddd9a557c4fe00119c93"
   },
   {
    "id": "portugal",
    "name": "Portugal",
    "products": 15889,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/portugal.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/portugal.db",
    "bytes": 1540096,
-   "md5": "9ebe2e753a7136cbb4b5a54b994d358c"
+   "md5": "7d92343109d2f93a54ce209cef4ffc42"
   },
   {
    "id": "puerto-rico",
    "name": "Puerto Rico",
    "products": 2452,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/puerto-rico.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/puerto-rico.db",
    "bytes": 204800,
-   "md5": "e218a53c7bb5f985fdad7c6de868a79f"
+   "md5": "be358fd10eb895669130841f97f3b971"
   },
   {
    "id": "qatar",
    "name": "Qatar",
    "products": 1792,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/qatar.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/qatar.db",
    "bytes": 167936,
-   "md5": "2b773e43a3c9c88fafb12b7cc8f119c6"
+   "md5": "60ce5fc8966855175709e81434a6550c"
   },
   {
    "id": "reunion",
    "name": "Reunion",
    "products": 3358,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/reunion.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/reunion.db",
    "bytes": 303104,
-   "md5": "62aeb1b38c7e3b16a8dbec9c59fb0770"
+   "md5": "cc9073061edc72ec7bce43b4b0df2704"
   },
   {
    "id": "romania",
    "name": "Romania",
    "products": 13699,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/romania.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/romania.db",
    "bytes": 1200128,
-   "md5": "7e25614352f5e3e2d18e7e33eb28378d"
+   "md5": "efe9b732d9ed9895c4abd1790ef7b5ee"
   },
   {
    "id": "russia",
    "name": "Russia",
    "products": 12275,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/russia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/russia.db",
    "bytes": 1265664,
-   "md5": "7dc219dd54ae4830d7913d29ce9238ee"
+   "md5": "9e3cdb9f4da7368c4d337954631a114b"
   },
   {
    "id": "saudi-arabia",
    "name": "Saudi Arabia",
    "products": 5646,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/saudi-arabia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/saudi-arabia.db",
    "bytes": 466944,
-   "md5": "7a6477e6ec8e5dceb183d864acfee168"
+   "md5": "5ff2e54518663fc5bf035003fd5ee348"
   },
   {
    "id": "senegal",
    "name": "Senegal",
    "products": 514,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/senegal.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/senegal.db",
    "bytes": 57344,
-   "md5": "771a3bfdf0bbb81e8caa3e2aebc394a2"
+   "md5": "7bd2548cd2a35b9d61a3d4530363f49c"
   },
   {
    "id": "serbia",
    "name": "Serbia",
    "products": 3745,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/serbia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/serbia.db",
    "bytes": 319488,
-   "md5": "5ec2330e2c4ae17062b30bbb349b4307"
+   "md5": "825ede7f731c617a6e0182adaae5881c"
   },
   {
    "id": "singapore",
    "name": "Singapore",
    "products": 6976,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/singapore.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/singapore.db",
    "bytes": 622592,
-   "md5": "84cfeee46fbf116fbb405bcf0a3bf5a4"
+   "md5": "a5d5b8c176f07e2afb1f507aa39441bc"
   },
   {
    "id": "slovakia",
    "name": "Slovakia",
    "products": 5837,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/slovakia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/slovakia.db",
    "bytes": 483328,
-   "md5": "a469bcd7b2b61f7925488dc4e452b2ba"
+   "md5": "96df36b89dba0f98ed9981618ff5f344"
   },
   {
    "id": "slovenia",
    "name": "Slovenia",
    "products": 3969,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/slovenia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/slovenia.db",
    "bytes": 331776,
-   "md5": "bd18cd48f89fa65a4ada1abca5c6e0a8"
+   "md5": "c6e8ac63a6c64e793c09d68b7ca43bdb"
   },
   {
    "id": "south-africa",
    "name": "South Africa",
    "products": 6385,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/south-africa.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/south-africa.db",
    "bytes": 548864,
-   "md5": "202d4cb641f9b0b41c41f38611681dc3"
+   "md5": "a6a1433ecbea85a80552738472bb5511"
   },
   {
    "id": "south-korea",
    "name": "South Korea",
    "products": 3048,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/south-korea.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/south-korea.db",
    "bytes": 258048,
-   "md5": "fb8acc130d5ebe51bc89bcd7e8f03808"
+   "md5": "bfcfa537a2bcb2a81a38ab1b7842aa37"
   },
   {
    "id": "spain",
    "name": "Spain",
    "products": 244791,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/spain.db",
-   "bytes": 19120128,
-   "md5": "199d841ae60859ac1e3533806b1e4d0e"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/spain.db",
+   "bytes": 19124224,
+   "md5": "b485201bd5bef2be802dc9a0146bc799"
   },
   {
    "id": "sweden",
    "name": "Sweden",
    "products": 26160,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/sweden.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/sweden.db",
    "bytes": 2158592,
-   "md5": "64afe9ac2df5b1c5d6466d74e4caea43"
+   "md5": "24fa5c57769a7a6e12931b81c65bec7e"
   },
   {
    "id": "switzerland",
    "name": "Switzerland",
    "products": 87759,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/switzerland.db",
-   "bytes": 7364608,
-   "md5": "cc44deafe21711ec07cd43935f6f7585"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/switzerland.db",
+   "bytes": 7368704,
+   "md5": "db4b46c6c26560cbe2cf699d7b9eed08"
   },
   {
    "id": "taiwan",
    "name": "Taiwan",
    "products": 3027,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/taiwan.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/taiwan.db",
    "bytes": 266240,
-   "md5": "6e78c4733758be7c0cee94a617c88abb"
+   "md5": "d4ff9e54320885ebdbc982df9a4273f2"
   },
   {
    "id": "thailand",
    "name": "Thailand",
    "products": 6426,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/thailand.db",
-   "bytes": 749568,
-   "md5": "fd65302f0130ed3868ce1fded23287d6"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/thailand.db",
+   "bytes": 745472,
+   "md5": "fa9bf4b17818345894a46cc5b280c3ad"
   },
   {
    "id": "trinidad-and-tobago",
    "name": "Trinidad and Tobago",
    "products": 409,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/trinidad-and-tobago.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/trinidad-and-tobago.db",
    "bytes": 53248,
-   "md5": "3bab73d680662dbe8455925b53df21da"
+   "md5": "6d195670ec1b6a9b593e749956d9c743"
   },
   {
    "id": "tunisia",
    "name": "Tunisia",
    "products": 2214,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/tunisia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/tunisia.db",
    "bytes": 204800,
-   "md5": "59bac53a38b750345b059bd8600dbd5b"
+   "md5": "910ad2c6bedcf612114794b00f7dbbf2"
   },
   {
    "id": "turkey",
    "name": "Turkey",
    "products": 5332,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/turkey.db",
-   "bytes": 442368,
-   "md5": "0549807d9ea543d9a2dcafa206919190"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/turkey.db",
+   "bytes": 438272,
+   "md5": "5c252ef034ae8b2a849c4027deff4732"
   },
   {
    "id": "ukraine",
    "name": "Ukraine",
    "products": 5600,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/ukraine.db",
-   "bytes": 577536,
-   "md5": "96449d26847e6bc47f6604950926b524"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/ukraine.db",
+   "bytes": 581632,
+   "md5": "ae4eb9f345f2f77b941f9665892d5441"
   },
   {
    "id": "united-arab-emirates",
    "name": "United Arab Emirates",
    "products": 5120,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/united-arab-emirates.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/united-arab-emirates.db",
    "bytes": 421888,
-   "md5": "c48f78161ea6b11a5ebc5421dd202677"
+   "md5": "887e7ec9714143beb6bb577f08d46508"
   },
   {
    "id": "united-kingdom",
    "name": "United Kingdom",
    "products": 153698,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/united-kingdom.db",
-   "bytes": 13955072,
-   "md5": "f2a4c109e13e833373ac4e9f288d8e1f"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/united-kingdom.db",
+   "bytes": 13897728,
+   "md5": "1511fd3e020ad4b72333e9057fc09d4b"
   },
   {
    "id": "united-states",
    "name": "United States",
    "products": 795936,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/united-states.db",
-   "bytes": 77615104,
-   "md5": "df5a0432e10877e4f970fb4be80349b3"
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/united-states.db",
+   "bytes": 77565952,
+   "md5": "99f5d1c2c0b27ada13806f55fcbb768e"
   },
   {
    "id": "uruguay",
    "name": "Uruguay",
    "products": 1450,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/uruguay.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/uruguay.db",
    "bytes": 139264,
-   "md5": "a9667cf7553c798df4cde6c8357ceb1d"
+   "md5": "0039e13bdde92aed25c07b54a07298ee"
   },
   {
    "id": "venezuela",
    "name": "Venezuela",
    "products": 803,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/venezuela.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/venezuela.db",
    "bytes": 77824,
-   "md5": "d91ea5f18a6a3d229ef1aa861a5aec29"
+   "md5": "8b855370a5603c2c13442b3e99d1c9a8"
   },
   {
    "id": "vietnam",
    "name": "Vietnam",
    "products": 1224,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/vietnam.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/vietnam.db",
    "bytes": 114688,
-   "md5": "3bc34dd3b7ddbdc581ef4f2609e486b7"
+   "md5": "0e84d3e08cd37ff2337906680bb5f2b9"
   },
   {
    "id": "yugoslavia",
    "name": "Yugoslavia",
    "products": 595,
    "updated": "2026-12-28T10:06:11.000Z",
-   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-203116/yugoslavia.db",
+   "url": "https://github.com/Flon22/food-diary-data/releases/download/data-20261228-204010/yugoslavia.db",
    "bytes": 61440,
-   "md5": "f927bc24f72ac06ee3bde706bc4e37c3"
+   "md5": "2617e1a32ed1decb8b5b86af4527e611"
   }
  ]
 }
