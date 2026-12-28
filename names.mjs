@@ -24,6 +24,7 @@ export function tidySize(size) {
 /** "WARBURTONS TOASTIE LOAF 800G" as { name: "Warburtons Toastie Loaf", size: "800 g" }. In English-speaking countries every name gets capitals. */
 export function tidyName(name, size, english) {
   let n = name.replace(/[®™©]/g, '').replace(/^[^\p{L}\p{N}(]+(?=[\p{L}\p{N}(])/u, '').replace(/[‘’`´]/g, '\'').replace(/\s+/g, ' ').replace(/\s+([,.])/g, '$1').trim();
+  n = n.replace(/\bgluten[- ]?free\b/gi, english ? 'Gluten Free' : '$&');
   const m = AT_END.exec(n);
   // "Protein 20g" and "per 100g" describe the food, not the packet.
   if (m && letters(n.slice(0, m.index)).length >= 3 && !/\b(per|protein|fibre|fiber|carbs?|sugar|fat|caffeine|under|only)$/i.test(n.slice(0, m.index).trim())) {
