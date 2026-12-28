@@ -23,7 +23,7 @@ export function tidySize(size) {
 
 /** "WARBURTONS TOASTIE LOAF 800G" as { name: "Warburtons Toastie Loaf", size: "800 g" }. In English-speaking countries every name gets capitals. */
 export function tidyName(name, size, english) {
-  let n = name.replace(/[®™©]/g, '').replace(/[‘’`´]/g, '\'').replace(/\s+/g, ' ').replace(/\s+([,.])/g, '$1').trim();
+  let n = name.replace(/[®™©]/g, '').replace(/^[^\p{L}\p{N}(]+(?=[\p{L}\p{N}(])/u, '').replace(/[‘’`´]/g, '\'').replace(/\s+/g, ' ').replace(/\s+([,.])/g, '$1').trim();
   const m = AT_END.exec(n);
   // "Protein 20g" and "per 100g" describe the food, not the packet.
   if (m && letters(n.slice(0, m.index)).length >= 3 && !/\b(per|protein|fibre|fiber|carbs?|sugar|fat|caffeine|under|only)$/i.test(n.slice(0, m.index).trim())) {
@@ -46,21 +46,96 @@ const plainKey = b => b.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLower
 export const brandKey = b => { const k = plainKey(b); return k.replace(/^(by|the) (?=\S)/, '').replace(/( (ltd|limited|plc|inc|llc|gmbh|uk))+$/, '') || k; };
 const UK_SHOPS = [
   [/^(m and s|mands|marks and spencers?|marks spencers?|marks)( foods?| foodhall)?$/, 'M&S'], [/^(m and s|marks and spencers?) (.+)$/, 'M&S $2'],
-  [/^(co ?op|co ?operative|coop)( foods?)?$/, 'Co-op'], [/^(?:co ?op|co ?operative) (.+)$/, 'Co-op $1'], [/^sainsburys?$/, 'Sainsbury\'s'], [/^sainsburys? (.+)$/, 'Sainsbury\'s $1'],
+  [/^(co ?op|co ?operative|coop)( foods?)?$/, 'Co-op'], [/^(?:co ?op|co ?operative) (.+)$/, 'Co-op $1'], [/^sainsburys?$/, 'Sainsbury\'s'], [/^waitrose( and partners)?$/, 'Waitrose'], [/^(sainsburys? )?(taste the difference|ttd)( sainsburys?)?$/, 'Sainsbury\'s Taste the Difference'], [/^sainsburys? (.+)$/, 'Sainsbury\'s $1'],
 ];
+const shopName = (k, region) => {
+  if (region === 'united-kingdom' || region === 'ireland') for (const [from, to] of UK_SHOPS) if (from.test(k)) return k.replace(from, to).replace(/(?<=\s)\p{L}+/gu, w => (SMALL.has(w) ? w : capital(w)));
+  return null;
+};
+/** Keys that mean the same brand: spacing ("prep kitchen", "prepkitchen"), a final s ("cadbury", "cadburys"), word order ("plant chef tesco"). */
+function sameAs(k) {
+  const words = k.split(' ').filter(w => !/^(by|at|the)$/.test(w)), joined = words.join('');
+  return [joined, ...(joined.length > 5 && !/^kinders$/.test(joined) ? [joined.replace(/s$/, '')] : []), ...(words.length > 1 ? ['~' + words.map(w => (w.length > 4 ? w.replace(/s$/, '') : w)).sort().join(' ')] : [])];
+}
 /** One spelling for each brand in a country: the most common one that isn't all capitals or all small letters. */
 export function brandNames(counts, region) {
-  const groups = new Map();
-  for (const [brand, count] of counts) { const k = brandKey(brand); if (k) (groups.get(k) ?? groups.set(k, []).get(k)).push([brand, count]); }
+  const groupOf = new Map(), groups = new Set();
+  for (const [brand, count] of [...counts].sort((a, b) => b[1] - a[1])) {
+    const k = brandKey(brand);
+    if (!k) continue;
+    const shop = shopName(k, region), keys = sameAs(shop ? brandKey(shop) : k);
+    let group = keys.map(x => groupOf.get(x)).find(Boolean);
+    if (!group) groups.add(group = { list: [], shop: null });
+    group.list.push([brand, count]); group.shop ??= shop;
+    for (const x of keys) if (!groupOf.has(x)) groupOf.set(x, group);
+  }
   const out = new Map();
-  for (const [k, list] of groups) {
-    list.sort((a, b) => b[1] - a[1]);
+  for (const { list, shop } of groups) {
     const total = list.reduce((t, x) => t + x[1], 0), mixed = list.find(([b, c]) => !isLower(b) && (!isUpper(b) || letters(b).length <= 3) && c >= total * 0.05);
-    let best = mixed ? mixed[0] : isUpper(list[0][0]) && letters(list[0][0]).length <= 4 ? list[0][0] : list[0][0].toLowerCase().replace(/(^|[\s\-/(])(\p{L})/gu, (_, gap, c) => gap + c.toUpperCase());
+    let best = shop ?? (mixed ? mixed[0] : isUpper(list[0][0]) && letters(list[0][0]).length <= 4 ? list[0][0] : list[0][0].toLowerCase().replace(/(^|[\s\-/(])(\p{L})/gu, (_, gap, c) => gap + c.toUpperCase()));
     best = best.replace(/[‘’`´]/g, '\'').replace(/\s+(ltd|limited|plc)\.?$/i, '').replace(/^by (?=\S)/i, '').trim();
-    if (region === 'united-kingdom' || region === 'ireland') for (const [from, to] of UK_SHOPS) if (from.test(k)) { best = k.replace(from, to).replace(/(?<=\s)\p{L}+/gu, w => (SMALL.has(w) ? w : capital(w))); break; }
     for (const [b] of list) out.set(b, best);
   }
   return out;
+}
+
+const wordsOf = s => [...s.matchAll(/[\p{L}\p{N}&'’.\-]+/gu)].map(m => ({ key: plainKey(m[0]).replace(/ /g, ''), end: m.index + m[0].length, start: m.index })).filter(w => w.key);
+const loose = k => (k.length > 4 ? k.replace(/s$/, '') : k);
+const LEAST = 25;
+/** Words after a brand that say nothing about the food. */
+const COMPANY = /^(family|bakers?|bakery|bakeries|foods?|brands?|group|company|co|products?|crisps|international|europe|trading|uk|gb|ireland|france|deutschland|sa|ag|nv|bv|spa|srl|sas|kg|of|and|the|by|at|&|\d+)$/;
+/** On their own these don't name a food, so "Coca-Cola Zero" keeps its brand in front. */
+const NOT_ENOUGH = /^(original|originals|classic|zero|light|lite|diet|regular|max|extra|ultra|mini|minis|plain|natural|free|gold|red|blue|green|black|white|dark|milk|one|plus|pro|new|large|small|medium|bar|bars|pack|sugar|cherry|lemon|lime|orange|vanilla|chocolate|strawberry|mint|salted|the|and|with|no|a|of|in|s|\d+\w*)$/;
+
+/**
+ * Sorts out which words are the brand and which are the food, so everything reads as "Toastie Loaf" by "Warburtons".
+ * What counts as a brand is worked out from the list itself. Products are changed in place.
+ */
+export function splitBrands(products) {
+  const count = new Map();
+  for (const p of products) if (p.brand) count.set(p.brand, (count.get(p.brand) ?? 0) + 1);
+  // Brands with enough products to be sure of, found by their words.
+  const known = new Map();
+  for (const [brand, n] of count) { const k = wordsOf(brand).map(w => loose(w.key)); if (n >= LEAST && k.join('').length >= 2) known.set(k.join(' '), { brand, n, size: k.length, own: 0, other: 0 }); }
+  /** The longest known brand at the start of some words. */
+  const startOf = (w, only = () => true) => { for (let n = Math.min(5, w.length); n > 0; n--) { if (w[n]?.key === 'and') continue; // "Kind & Noble" isn't Kind
+    const b = known.get(w.slice(0, n).map(x => loose(x.key)).join(' ')); if (b && only(b)) return b; } return null; };
+  // "Pure", "Deluxe" and "Cook" are brands, but also begin the names of other brands' food.
+  for (const p of products) { const b = startOf(wordsOf(p.name)); if (b && p.brand) { if (p.brand === b.brand || p.brand.startsWith(b.brand + ' ') || b.brand.startsWith(p.brand + ' ')) b.own++; else b.other++; } }
+  const sure = b => b.other <= Math.max(b.own * 0.25, b.n >= 100 && b.size === 1 && b.brand.length < 5 ? 0 : b.n * 0.02);
+
+  const inNames = new Map();
+  for (const p of products) for (const k of new Set(wordsOf(p.name).map(x => x.key))) inNames.set(k, (inNames.get(k) ?? 0) + 1);
+
+  for (const p of products) {
+    let extra = '';
+    // "Warburtons Gluten Free": a rarely used brand made of a known one plus a description.
+    if (p.brand && count.get(p.brand) < LEAST) {
+      const w = wordsOf(p.brand), b = w.length > 1 && startOf(w, sure);
+      if (b && b.size < w.length && count.get(p.brand) <= b.n * 0.1) {
+        const rest = w.slice(b.size).filter(x => !COMPANY.test(x.key)), inName = new Set(wordsOf(p.name).map(x => loose(x.key)));
+        if (rest.length && !/[+/(]| x /i.test(p.brand) && !rest.every(x => inName.has(loose(x.key)))) extra = p.brand.slice(rest[0].start).replace(/[)\]]$/, '').trim();
+        p.brand = b.brand;
+      }
+    }
+    // The boxes were filled in the wrong way round.
+    if (p.brand && (count.get(p.brand) ?? 0) < 3) { const w = wordsOf(p.name), b = startOf(w, sure); if (b && b.size === w.length && b.brand !== p.brand && wordsOf(p.brand).some(x => (inNames.get(x.key) ?? 0) >= 50) && !wordsOf(p.brand).some(x => loose(x.key) === loose(w[0].key))) { p.name = p.brand; p.brand = b.brand; } }
+    let w = wordsOf(p.name);
+    const at = startOf(w, sure);
+    // No brand given, or a plainer one than the name has: "Tesco Finest Lime Curd" by Tesco.
+    if (at && (!p.brand || (at.brand.startsWith(p.brand + ' ') && at.brand !== p.brand))) p.brand = at.brand;
+    if (p.brand) {
+      const b = wordsOf(p.brand).map(x => loose(x.key)), is = from => b.length && b.every((k, i) => w[from + i] && loose(w[from + i].key) === k);
+      const cut = (rest, words) => { if (!words.every(x => NOT_ENOUGH.test(x.key)) && letters(rest).length >= 4) { p.name = capital(rest); w = wordsOf(p.name); return true; } };
+      while (is(0) && w.length > b.length && w[b.length].key !== 'and' && cut(p.name.slice(w[b.length].start), w.slice(b.length)));
+      // At the end it needs a sign that it's the brand, as Parma is part of "Prosciutto di Parma".
+      const own = known.get(b.join(' ')), trusted = own && sure(own) && own.own >= 5;
+      for (let last = w.length - b.length; last > 0 && is(last); last = w.length - b.length) {
+        const before = p.name.slice(0, w[last].start);
+        if (!(trusted || /(\sby|\sfrom|[,(|–-])\s*$/i.test(before)) || !cut(before.replace(/(\s(by|from|x))?[\s,(|–-]+$/i, ''), w.slice(0, last))) break;
+      }
+    }
+    if (extra) p.name = wordsOf(p.name).every(x => wordsOf(p.brand).some(y => loose(y.key) === loose(x.key))) ? capital(extra) : `${capital(extra)} ${p.name}`;
+  }
 }
 export const isEnglish = region => ENGLISH.has(region);
