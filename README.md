@@ -6,7 +6,9 @@ Food lists for the Food Diary app. Every Monday, a [GitHub Action](.github/workf
 - **`<country>.db`** is a SQLite database of products sold there. Countries with fewer than 300 usable products are left out.
 - **`foods.json`** is the list of basic ingredients. To change it, edit `foods/foods.json` and raise its `version`.
 
-Products are left out if they have no name, calories or valid barcode, or if their numbers are impossible.
+Products are left out if they have no name, calories or valid barcode, or if their numbers are impossible. Names, brands and pack sizes are tidied by `names.mjs`: capitals, weights in names, and one spelling per brand.
+
+Never remove a food's code from `foods/foods.json`: recipes on people's phones refer to it.
 
 To run it yourself, start **Update food data** from the Actions tab, or:
 

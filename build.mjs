@@ -13,6 +13,7 @@ import { createInterface } from 'node:readline';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { brandNames, isEnglish, tidyName } from './names.mjs';
 
 /** Goes up only if older copies of the app couldn't read the files any more. */
 export const FORMAT = 1;
@@ -75,6 +76,16 @@ export function readProduct(get) {
 const LITTLE = new Set(['of', 'and', 'the']);
 export const countryName = id => id.split('-').map((w, i) => (i && LITTLE.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
 
+/** Gives a country's products tidy names, and one spelling for each brand. */
+export function tidyFile(db, region) {
+  const brands = brandNames(db.prepare('SELECT brand, count(*) c FROM products WHERE brand IS NOT NULL GROUP BY brand').all().map(r => [r.brand, r.c]), region), english = isEnglish(region);
+  const set = db.prepare('UPDATE products SET name = ?, brand = ?, size = ? WHERE code = ?');
+  for (const p of db.prepare('SELECT code, name, brand, size FROM products').all()) {
+    const t = tidyName(p.name, p.size, english), brand = p.brand && (brands.get(p.brand) ?? p.brand);
+    if (t.name !== p.name || t.size !== p.size || brand !== p.brand) set.run(t.name, brand, t.size, p.code);
+  }
+}
+
 async function main() {
   const { values: opt } = parseArgs({ options: { out: { type: 'string', default: 'dist' }, date: { type: 'string' }, base: { type: 'string', default: '.' }, least: { type: 'string', default: '300' } } });
   const here = fileURLToPath(new URL('.', import.meta.url)), date = new Date(opt.date ?? Date.now()).toISOString();
@@ -115,6 +126,7 @@ async function main() {
     db.exec('COMMIT');
     const products = db.prepare('SELECT count(*) c FROM products').get().c;
     if (products >= Number(opt.least)) {
+      db.exec('BEGIN'); tidyFile(db, id); db.exec('COMMIT');
       db.exec(`CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT)`);
       const meta = db.prepare('INSERT INTO meta VALUES(?,?)');
       for (const [k, v] of Object.entries({ format: FORMAT, region: id, updated: date, products, licence: 'Open Food Facts contributors, Open Database License 1.0' })) meta.run(k, String(v));
