@@ -8,10 +8,10 @@ const WEIGHT = `\\d+(?:[.,]\\d+)?\\s?${UNIT}`;
 const AT_END = new RegExp(`[\\s,(\\-–]+((?:\\d+\\s?(?:x|×|pk|pack)\\s*\\(?)?${WEIGHT}(?:\\s?[ex℮])?)\\)?\\.?$`, 'i');
 const SPELL = { kgs: 'kg', gr: 'g', gm: 'g', gms: 'g', gram: 'g', grams: 'g', ltr: 'l', litre: 'l', litres: 'l', liter: 'l', liters: 'l', lbs: 'lb' };
 
-const letters = s => s.replace(/[^\p{L}]/gu, '');
+export const letters = s => s.replace(/[^\p{L}]/gu, '');
 const isUpper = s => letters(s).length > 0 && s === s.toUpperCase() && s !== s.toLowerCase();
 const isLower = s => letters(s).length > 0 && s === s.toLowerCase() && s !== s.toUpperCase();
-const capital = w => w.replace(/\p{L}/u, c => c.toUpperCase());
+export const capital = w => w.replace(/\p{L}/u, c => c.toUpperCase());
 
 /** "800G" and "1.5Ltr" as "800 g" and "1.5 l". Wording such as "jar" or "6 x" is kept. */
 export function tidySize(size) {
@@ -42,12 +42,12 @@ export function tidyName(name, size, english) {
   return { name: n || name, size: tidySize(size) };
 }
 
-const plainKey = b => b.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/['‘’`´.]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+export const plainKey = b => b.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/['‘’`´.]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 /** The same for every spelling of a brand: "By Sainsbury's", "SAINSBURYS". */
 export const brandKey = b => { const k = plainKey(b); return k.replace(/^(by|the) (?=\S)/, '').replace(/( (ltd|limited|plc|inc|llc|gmbh|uk))+$/, '') || k; };
 const UK_SHOPS = [
   [/^(m and s|mands|marks and spencers?|marks spencers?|marks)( foods?| foodhall)?$/, 'M&S'], [/^(m and s|marks and spencers?) (.+)$/, 'M&S $2'],
-  [/^(co ?op|co ?operative|coop)( foods?)?$/, 'Co-op'], [/^(?:co ?op|co ?operative) (.+)$/, 'Co-op $1'], [/^sainsburys?$/, 'Sainsbury\'s'], [/^waitrose( and partners)?$/, 'Waitrose'], [/^(sainsburys? )?(taste the difference|ttd)( sainsburys?)?$/, 'Sainsbury\'s Taste the Difference'], [/^sainsburys? (.+)$/, 'Sainsbury\'s $1'],
+  [/^(co ?op|co ?operative|coop)( foods?)?$/, 'Co-op'], [/^(?:co ?op|co ?operative) (.+)$/, 'Co-op $1'], [/^(lidi|lild|lidle|lidls|loidl|lidk|ludl)$/, 'Lidl'], [/^(aldis|alsi|qldi)$/, 'Aldi'], [/^sainsburys?$/, 'Sainsbury\'s'], [/^waitrose( and partners)?$/, 'Waitrose'], [/^(sainsburys? )?(taste the difference|ttd)( sainsburys?)?$/, 'Sainsbury\'s Taste the Difference'], [/^sainsburys? (.+)$/, 'Sainsbury\'s $1'],
 ];
 const shopName = (k, region) => {
   if (region === 'united-kingdom' || region === 'ireland') for (const [from, to] of UK_SHOPS) if (from.test(k)) return k.replace(from, to).replace(/(?<=\s)\p{L}+/gu, w => (SMALL.has(w) ? w : capital(w)));
@@ -80,8 +80,8 @@ export function brandNames(counts, region) {
   return out;
 }
 
-const wordsOf = s => [...s.matchAll(/[\p{L}\p{N}&'’.\-]+/gu)].map(m => ({ key: plainKey(m[0]).replace(/ /g, ''), end: m.index + m[0].length, start: m.index })).filter(w => w.key);
-const loose = k => (k.length > 4 ? k.replace(/s$/, '') : k);
+export const wordsOf = s => [...s.matchAll(/[\p{L}\p{N}&'’.\-]+/gu)].map(m => ({ key: plainKey(m[0]).replace(/ /g, ''), end: m.index + m[0].length, start: m.index })).filter(w => w.key);
+export const loose = k => (k.length > 4 ? k.replace(/s$/, '') : k);
 const LEAST = 25;
 /** Words after a brand that say nothing about the food. */
 const COMPANY = /^(family|bakers?|bakery|bakeries|foods?|brands?|group|company|co|products?|crisps|international|europe|trading|uk|gb|ireland|france|deutschland|sa|ag|nv|bv|spa|srl|sas|kg|of|and|the|by|at|&|\d+)$/;
