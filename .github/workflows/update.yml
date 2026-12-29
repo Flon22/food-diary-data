@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [build.mjs, names.mjs, foods/foods.json, .github/workflows/update.yml]
+    paths: [build.mjs, names.mjs, repair.mjs, foods/foods.json, .github/workflows/update.yml]
 permissions:
   contents: write
 concurrency: update
@@ -29,7 +29,7 @@ jobs:
           tag="data-$(date -u +%Y%m%d-%H%M%S)"
           echo "TAG=$tag" >> "$GITHUB_ENV"
           when="$(grep -i '^last-modified:' headers.txt | tail -1 | cut -d' ' -f2- | tr -d '\r')"
-          gunzip -c full.csv.gz | node build.mjs --out dist --date "$(date -u -d "${when:-now}" +%Y-%m-%dT%H:%M:%SZ)" --base "https://github.com/${{ github.repository }}/releases/download/$tag"
+          gunzip -c full.csv.gz | node --max-old-space-size=8000 build.mjs --out dist --date "$(date -u -d "${when:-now}" +%Y-%m-%dT%H:%M:%SZ)" --base "https://github.com/${{ github.repository }}/releases/download/$tag"
           rm full.csv.gz
       - name: Publish
         run: |

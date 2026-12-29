@@ -8,6 +8,8 @@ Food lists for the Food Diary app. Every Monday, a [GitHub Action](.github/workf
 
 Products are left out if they have no name, calories or valid barcode, or if their numbers are impossible. Names, brands and pack sizes are tidied by `names.mjs`: capitals, weights in names, and one spelling per brand.
 
+`repair.mjs` then corrects what's plainly wrong, going by the rest of the list: misspelt brands and words, a company's name in front of its brand (kept in the `maker` column, so it can be searched), the food typed in the brand box, and prices in names. Products are dropped if they're named only after a shop or company, or if the name is a jumble read off a photo of the packet. No nutrient is ever changed by this.
+
 Never remove a food's code from `foods/foods.json`: recipes on people's phones refer to it.
 
 To run it yourself, start **Update food data** from the Actions tab, or:

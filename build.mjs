@@ -13,7 +13,8 @@ import { createInterface } from 'node:readline';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { brandNames, isEnglish, splitBrands, tidyName } from './names.mjs';
+import { brandKey, brandNames, isEnglish, tidyName, wordsOf } from './names.mjs';
+import { repair } from './repair.mjs';
 
 /** Goes up only if older copies of the app couldn't read the files any more. */
 export const FORMAT = 1;
@@ -24,7 +25,9 @@ export const COLUMNS = [
   ['vitamin-a_100g', 1e6], ['vitamin-b1_100g', 1e3], ['vitamin-b2_100g', 1e3], ['vitamin-b6_100g', 1e3], ['vitamin-b9_100g', 1e6], ['vitamin-b12_100g', 1e6], ['vitamin-c_100g', 1e3], ['vitamin-d_100g', 1e6],
   ['calcium_100g', 1e3], ['iron_100g', 1e3], ['magnesium_100g', 1e3], ['potassium_100g', 1e3], ['zinc_100g', 1e3], ['phosphorus_100g', 1e3], ['selenium_100g', 1e6], ['iodine_100g', 1e6],
 ];
-const NEEDED = ['code', 'product_name', 'brands', 'quantity', 'serving_quantity', 'countries_tags', 'energy_100g', ...COLUMNS.map(c => c[0])];
+/** Kept only while the list is being tidied. */
+const HINTS = { raw: 'product_name', generic: 'generic_name', category: 'main_category_en', brands: 'brands' };
+const NEEDED = ['code', 'generic_name', 'main_category_en', 'product_name', 'brands', 'quantity', 'serving_quantity', 'countries_tags', 'energy_100g', ...COLUMNS.map(c => c[0])];
 /** The most of each vitamin and mineral that 100 g could hold without being a supplement or a typing mistake. */
 const MOST = [930, 100, 100, 100, 100, 100, 100, 100, 50000, 50, 50, 50, 5000, 500, 2000, 500, 5000, 200, 2000, 20000, 200, 5000, 5000, 5000];
 
@@ -76,27 +79,43 @@ export function readProduct(get) {
 const LITTLE = new Set(['of', 'and', 'the']);
 export const countryName = id => id.split('-').map((w, i) => (i && LITTLE.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
 
-/** Gives a country's products tidy names, and one spelling for each brand. */
-export function tidyFile(db, region) {
+/** How often each brand and each word of a name is used, over every country. Helps tell a spelling mistake from a word that's only rare here. */
+export class World {
+  brands = new Map(); words = new Map();
+  add(name, brand) {
+    const up = (m, k) => { if (k) m.set(k, (m.get(k) ?? 0) + 1); };
+    if (brand) up(this.brands, brandKey(brand));
+    for (const k of new Set(wordsOf(name).map(w => w.key))) if (k.length > 2 && k.length < 30 && !/\d/.test(k)) up(this.words, k);
+  }
+}
+
+/** Gives a country's products tidy names and brands, corrects or drops the ones that are plainly wrong, and removes the hints. Returns how many were dropped. */
+export function tidyFile(db, region, world) {
   const brands = brandNames(db.prepare('SELECT brand, count(*) c FROM products WHERE brand IS NOT NULL GROUP BY brand').all().map(r => [r.brand, r.c]), region), english = isEnglish(region);
-  const set = db.prepare('UPDATE products SET name = ?, brand = ?, size = ? WHERE code = ?');
-  const products = db.prepare('SELECT code, name, brand, size FROM products').all().map(p => ({ code: p.code, was: p, ...tidyName(p.name, p.size, english), brand: p.brand && (brands.get(p.brand) ?? p.brand) }));
-  splitBrands(products);
-  for (const p of products) if (p.name !== p.was.name || p.size !== p.was.size || p.brand !== p.was.brand) set.run(p.name.slice(0, 120), p.brand, p.size, p.code);
+  const set = db.prepare('UPDATE products SET name = ?, brand = ?, size = ?, maker = ? WHERE code = ?'), drop = db.prepare('DELETE FROM products WHERE code = ?');
+  const products = db.prepare('SELECT code, name, brand, size, n, raw, generic, category, brands FROM products').all()
+    .map(p => ({ ...p, kcal: Number(p.n.split(',')[0]), was: p, ...tidyName(p.name, p.size, english), brand: p.brand && (brands.get(p.brand) ?? p.brand) }));
+  const out = new Set(repair(products, world, english).out);
+  for (const p of products) {
+    if (out.has(p)) drop.run(p.code);
+    else if (p.name !== p.was.name || p.size !== p.was.size || p.brand !== p.was.brand || p.maker) set.run(p.name.slice(0, 120), p.brand, p.size, p.maker ?? null, p.code);
+  }
+  for (const c of Object.keys(HINTS)) db.exec(`ALTER TABLE products DROP COLUMN ${c}`);
+  return out.size;
 }
 
 async function main() {
   const { values: opt } = parseArgs({ options: { out: { type: 'string', default: 'dist' }, date: { type: 'string' }, base: { type: 'string', default: '.' }, least: { type: 'string', default: '300' } } });
   const here = fileURLToPath(new URL('.', import.meta.url)), exported = new Date(opt.date ?? Date.now()).toISOString(), date = new Date().toISOString(); // the app downloads a list again when `updated` changes
   rmSync(opt.out, { recursive: true, force: true }); mkdirSync(opt.out + '/part', { recursive: true });
-  const files = new Map(), why = {};
+  const files = new Map(), why = {}, world = new World();
   let read = 0, kept = 0, at = null;
   const fileFor = id => {
     let f = files.get(id);
     if (!f) {
       const db = new DatabaseSync(`${opt.out}/part/${id}.db`);
-      db.exec('PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-1000; CREATE TABLE products(code INTEGER PRIMARY KEY, name TEXT NOT NULL, brand TEXT, size TEXT, serving REAL, n TEXT NOT NULL); BEGIN');
-      files.set(id, f = { db, add: db.prepare('INSERT OR REPLACE INTO products VALUES(?,?,?,?,?,?)') });
+      db.exec('PRAGMA journal_mode=OFF; PRAGMA synchronous=OFF; PRAGMA cache_size=-1000; CREATE TABLE products(code INTEGER PRIMARY KEY, name TEXT NOT NULL, brand TEXT, size TEXT, serving REAL, n TEXT NOT NULL, maker TEXT, raw TEXT, generic TEXT, category TEXT, brands TEXT); BEGIN');
+      files.set(id, f = { db, add: db.prepare('INSERT OR REPLACE INTO products VALUES(?,?,?,?,?,?,NULL,?,?,?,?)') });
     }
     return f;
   };
@@ -109,12 +128,14 @@ async function main() {
       continue;
     }
     if (++read % 500000 === 0) console.log(`${read} read, ${kept} kept`);
+    world.add(f[at.product_name] ?? '', (f[at.brands] ?? '').split(',')[0].trim());
     const countries = new Set((f[at.countries_tags] ?? '').split(',').map(c => /^en:([a-z][a-z-]*)$/.exec(c)?.[1]).filter(c => c && c !== 'world'));
     if (!countries.size) { why.country = (why.country ?? 0) + 1; continue; }
     const p = readProduct(c => f[at[c]]);
     if (typeof p === 'string') { why[p] = (why[p] ?? 0) + 1; continue; }
     kept++;
-    for (const id of countries) fileFor(id).add.run(Number(p.code), p.name, p.brand, p.size, p.serving, p.n);
+    const hints = Object.values(HINTS).map(c => tidy(f[at[c]]).slice(0, 200) || null);
+    for (const id of countries) fileFor(id).add.run(Number(p.code), p.name, p.brand, p.size, p.serving, p.n, ...hints);
   }
   console.log(`${read} read, ${kept} kept. Left out:`, why);
   if (read < 1000000 && Number(opt.least) >= 100) throw new Error(`Only ${read} products were read, so the download is probably incomplete.`);
@@ -123,9 +144,11 @@ async function main() {
   const regions = [];
   for (const [id, { db }] of [...files].sort(([a], [b]) => a.localeCompare(b))) {
     db.exec('COMMIT');
-    const products = db.prepare('SELECT count(*) c FROM products').get().c;
+    const total = () => db.prepare('SELECT count(*) c FROM products').get().c;
+    let products = total();
     if (products >= Number(opt.least)) {
-      db.exec('BEGIN'); tidyFile(db, id); db.exec('COMMIT');
+      db.exec('BEGIN'); const dropped = tidyFile(db, id, world); db.exec('COMMIT');
+      products = total(); if (dropped >= 100) console.log(`${id}: ${products} products, ${dropped} dropped`);
       db.exec(`CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT)`);
       const meta = db.prepare('INSERT INTO meta VALUES(?,?)');
       for (const [k, v] of Object.entries({ format: FORMAT, region: id, updated: date, exported, products, licence: 'Open Food Facts contributors, Open Database License 1.0' })) meta.run(k, String(v));

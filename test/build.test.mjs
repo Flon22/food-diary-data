@@ -35,7 +35,7 @@ test('mistakes in the list', () => {
 test('country names', () => assert.deepEqual(['united-kingdom', 'trinidad-and-tobago'].map(countryName), ['United Kingdom', 'Trinidad and Tobago']));
 
 test('the whole thing', () => {
-  const out = mkdtempSync(tmpdir() + '/fdd-'), cols = ['code', 'product_name', 'brands', 'quantity', 'serving_quantity', 'countries_tags', 'energy_100g', ...COLUMNS.map(c => c[0])];
+  const out = mkdtempSync(tmpdir() + '/fdd-'), cols = ['code', 'generic_name', 'main_category_en', 'product_name', 'brands', 'quantity', 'serving_quantity', 'countries_tags', 'energy_100g', ...COLUMNS.map(c => c[0])];
   const row = o => cols.map(c => o[c] ?? '').join('\t');
   const input = [cols.join('\t'), row({ code: '5000157024671', product_name: 'Beans', countries_tags: 'en:united-kingdom,en:ireland', ...label }), row({ code: '50184453', product_name: 'Marmite', countries_tags: 'en:united-kingdom,en:world', ...label }), row({ code: '50184453', product_name: 'No country', ...label })].join('\n');
   execFileSync(process.execPath, ['build.mjs', '--out', out, '--least', '1', '--base', 'https://x/y'], { input });
@@ -44,5 +44,6 @@ test('the whole thing', () => {
   assert.equal(index.foods.count, 2871);
   const db = new DatabaseSync(out + '/united-kingdom.db');
   assert.equal(db.prepare('SELECT name FROM products WHERE code = ?').get(50184453).name, 'Marmite');
+  assert.deepEqual(db.prepare('SELECT * FROM pragma_table_info(?)').all('products').map(c => c.name), ['code', 'name', 'brand', 'size', 'serving', 'n', 'maker']);
   db.close(); rmSync(out, { recursive: true });
 });
